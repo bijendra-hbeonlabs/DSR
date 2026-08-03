@@ -2,13 +2,9 @@
 
 import { useAuth } from '@/lib/auth-context';
 import { useEffect, useState } from 'react';
-import { employeesAPI, projectsAPI, tasksAPI, attendanceAPI, dsrAPI, leavesAPI } from '@/lib/api-client';
+import { employeesAPI, projectsAPI, tasksAPI, attendanceAPI, dsrAPI, leavesAPI, departmentsAPI } from '@/lib/api-client';
 import { Employee, Project, Task, Attendance, DSR, Leave } from '@/lib/types';
-import { Briefcase, Users, Building, ShieldAlert, Award, X, CheckCircle2, FileText, Calendar, Power, Plus, Pencil, Trash2, AlertCircle } from 'lucide-react';
-
-const API_BASE = typeof window !== 'undefined'
-  ? `${window.location.protocol}//${window.location.hostname}:5002/api`
-  : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5002/api');
+import { Briefcase, Users, Building, ShieldAlert, X, CheckCircle2, FileText, Calendar, Power, Plus, Pencil, Trash2, AlertCircle } from 'lucide-react';
 
 interface Department {
   id: number;
@@ -63,13 +59,8 @@ export default function DepartmentsPage() {
   const fetchDepartments = async () => {
     try {
       if (!token) return;
-      const res = await fetch(`${API_BASE}/departments`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setDepartments(Array.isArray(data) ? data : []);
-      }
+      const data = await departmentsAPI.getAll(token);
+      setDepartments(Array.isArray(data) ? data : []);
     } catch (error) {
       console.warn('Failed to fetch departments:', error);
     }
@@ -156,17 +147,11 @@ export default function DepartmentsPage() {
         description: deptFormDescription.trim(),
         parentId: deptFormParentId || null
       };
-      const url = editingDept
-        ? `${API_BASE}/departments/${editingDept.id}`
-        : `${API_BASE}/departments`;
-      const method = editingDept ? 'PUT' : 'POST';
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to save department');
+      if (editingDept) {
+        await departmentsAPI.update(editingDept.id, payload, token);
+      } else {
+        await departmentsAPI.create(payload, token);
+      }
       await fetchDepartments();
       setShowCreateEditModal(false);
     } catch (err: any) {
@@ -181,12 +166,7 @@ export default function DepartmentsPage() {
     setDeleteLoading(true);
     setDeleteError('');
     try {
-      const res = await fetch(`${API_BASE}/departments/${confirmDeleteDept.id}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to delete');
+      await departmentsAPI.delete(confirmDeleteDept.id, token);
       await fetchDepartments();
       setConfirmDeleteDept(null);
     } catch (err: any) {

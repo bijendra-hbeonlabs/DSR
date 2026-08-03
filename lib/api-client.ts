@@ -335,4 +335,16 @@ export const departmentsAPI = {
   getById: async (id: number, token?: string) => {
     return apiCall(`/departments/${id}`, { token });
   },
+
+  create: async (data: any, token?: string) => {
+    return apiCall('/departments', { method: 'POST', body: data, token });
+  },
+
+  update: async (id: number, data: any, token?: string) => {
+    return apiCall(`/departments/${id}`, { method: 'PUT', body: data, token });
+  },
+
+  delete: async (id: number, token?: string) => {
+    return apiCall(`/departments/${id}`, { method: 'DELETE', token });
+  },
 };
