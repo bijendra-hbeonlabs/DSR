@@ -2,9 +2,9 @@
 
 import { useAuth } from '@/lib/auth-context';
 import { useEffect, useState } from 'react';
-import { dsrAPI, projectsAPI } from '@/lib/api-client';
-import { DSR, DSRStatus, Project } from '@/lib/types';
-import { Plus, Eye, CheckCircle, Clock, AlertCircle, X, FileText, Send, BadgeAlert, Calendar, Download, RefreshCw, BarChart } from 'lucide-react';
+import { dsrAPI, projectsAPI, employeesAPI } from '@/lib/api-client';
+import { DSR, DSRStatus, Project, Employee } from '@/lib/types';
+import { Plus, Eye, CheckCircle, Clock, AlertCircle, X, FileText, Send, BadgeAlert, Calendar, Download, RefreshCw, BarChart, ThumbsUp, ThumbsDown, User } from 'lucide-react';
 const API_BASE = typeof window !== 'undefined'
   ? `${window.location.protocol}//${window.location.hostname}:5002/api`
   : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5002/api');
@@ -39,11 +39,15 @@ export default function DSRPage() {
   const [activeTab, setActiveTab] = useState<'directory' | 'reports'>('directory');
   const [dsrRecords, setDsrRecords] = useState<DSR[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
+  const [employeesList, setEmployeesList] = useState<Employee[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  
+
+  const isManagerOrAbove = user?.roleName === 'MANAGER' || user?.roleName === 'HR' || user?.roleName === 'ADMIN' || user?.roleName === 'SUPER_ADMIN';
+
   // Filters
   const [statusFilter, setStatusFilter] = useState('');
   const [dateFilter, setDateFilter] = useState('');
+  const [employeeFilter, setEmployeeFilter] = useState('');
 
   // Timesheet Timer States
   const [timerRunning, setTimerRunning] = useState(false);
@@ -125,6 +129,7 @@ export default function DSRPage() {
         params.startDate = dateFilter;
         params.endDate = dateFilter;
       }
+      if (employeeFilter) params.employeeId = employeeFilter;
 
       const response = await dsrAPI.getAll(params, token);
       setDsrRecords(response.data || []);
@@ -142,6 +147,17 @@ export default function DSRPage() {
       setProjects(response.data || []);
     } catch (error) {
       console.error('Failed to fetch projects:', error);
+    }
+  };
+
+  const fetchEmployees = async () => {
+    if (!token || !isManagerOrAbove) return;
+    try {
+      const response = await employeesAPI.getAll({}, token);
+      const data = Array.isArray(response) ? response : response.data || response.employees || [];
+      setEmployeesList(data);
+    } catch (error) {
+      console.error('Failed to fetch employees:', error);
     }
   };
 
@@ -176,7 +192,46 @@ export default function DSRPage() {
   useEffect(() => {
     fetchDSRs();
     fetchProjects();
-  }, [token, statusFilter, dateFilter]);
+    fetchEmployees();
+  }, [token, statusFilter, dateFilter, employeeFilter]);
+
+  // Approve / Reject DSR (Manager, Admin, Super Admin)
+  const handleApproveDsr = async (dsrId: number) => {
+    if (!token) return;
+    try {
+      await fetch(`${API_BASE}/dsr/${dsrId}/approve`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ reviewComments: '' })
+      });
+      await fetchDSRs();
+      if (selectedDsrDetails?.id === dsrId) {
+        const updated = await dsrAPI.getById(dsrId, token);
+        setSelectedDsrDetails(updated);
+      }
+    } catch (err) {
+      console.error('Failed to approve DSR:', err);
+    }
+  };
+
+  const handleRejectDsr = async (dsrId: number) => {
+    if (!token) return;
+    const reason = window.prompt('Enter rejection reason (optional):') ?? '';
+    try {
+      await fetch(`${API_BASE}/dsr/${dsrId}/reject`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ reviewComments: reason })
+      });
+      await fetchDSRs();
+      if (selectedDsrDetails?.id === dsrId) {
+        const updated = await dsrAPI.getById(dsrId, token);
+        setSelectedDsrDetails(updated);
+      }
+    } catch (err) {
+      console.error('Failed to reject DSR:', err);
+    }
+  };
 
   useEffect(() => {
     fetchReportsData();
@@ -405,7 +460,25 @@ export default function DSRPage() {
 
           {/* Directory Filters */}
           <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm dark:bg-slate-900 dark:border-slate-800">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {/* Employee Filter — only for managers and above */}
+              {isManagerOrAbove && (
+                <div>
+                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 block flex items-center gap-1">
+                    <User size={11} /> Filter by Employee
+                  </label>
+                  <select
+                    value={employeeFilter}
+                    onChange={(e) => setEmployeeFilter(e.target.value)}
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-black dark:text-slate-100 text-sm focus:outline-none focus:border-blue-500"
+                  >
+                    <option value="">All Employees</option>
+                    {employeesList.map(emp => (
+                      <option key={emp.id} value={emp.id}>{emp.firstName} {emp.lastName}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
               <div>
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 block">Review Status</label>
                 <select
@@ -416,10 +489,12 @@ export default function DSRPage() {
                   <option value="">All Statuses</option>
                   <option value="Draft">Draft</option>
                   <option value="Submitted">Submitted</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Rejected">Rejected</option>
                 </select>
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 block">Submission Date</label>
+                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 block">Filter by Date</label>
                 <input
                   type="date"
                   value={dateFilter}
@@ -432,6 +507,7 @@ export default function DSRPage() {
                   onClick={() => {
                     setStatusFilter('');
                     setDateFilter('');
+                    setEmployeeFilter('');
                   }}
                   className="w-full py-2 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition text-sm font-semibold cursor-pointer dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 >
@@ -1025,7 +1101,7 @@ export default function DSRPage() {
                     </div>
                   </div>
 
-                  {/* Actions for Draft DSR (Employee submits) */}
+                  {/* Actions — Submit (own draft) */}
                   {user?.id === selectedDsrDetails.employee?.userId && selectedDsrDetails.status === 'Draft' && (
                     <div className="flex justify-end pt-4 border-t border-slate-100 dark:border-slate-800">
                       <button
@@ -1035,6 +1111,41 @@ export default function DSRPage() {
                         <Send size={15} />
                         Submit Report
                       </button>
+                    </div>
+                  )}
+
+                  {/* Actions — Approve / Reject (Manager, Admin, Super Admin) on submitted DSRs */}
+                  {isManagerOrAbove && selectedDsrDetails.status === 'Submitted' && (
+                    <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                      <button
+                        onClick={() => handleRejectDsr(selectedDsrDetails.id)}
+                        className="flex items-center gap-1.5 px-4 py-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 rounded-lg text-xs font-bold transition cursor-pointer"
+                      >
+                        <ThumbsDown size={14} />
+                        Reject
+                      </button>
+                      <button
+                        onClick={() => handleApproveDsr(selectedDsrDetails.id)}
+                        className="flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition shadow-sm cursor-pointer"
+                      >
+                        <ThumbsUp size={14} />
+                        Approve DSR
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Show approved/rejected badge info */}
+                  {(selectedDsrDetails.status === 'Approved' || selectedDsrDetails.status === 'Rejected') && (
+                    <div className={`p-3 rounded-lg border text-xs font-medium flex items-center gap-2 ${
+                      selectedDsrDetails.status === 'Approved'
+                        ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                        : 'bg-rose-50 border-rose-200 text-rose-700'
+                    }`}>
+                      {selectedDsrDetails.status === 'Approved' ? <ThumbsUp size={13} /> : <ThumbsDown size={13} />}
+                      DSR has been <strong>{selectedDsrDetails.status}</strong> by reviewer.
+                      {selectedDsrDetails.reviewer && (
+                        <span className="ml-1">Reviewed by: <strong>{selectedDsrDetails.reviewer.username}</strong></span>
+                      )}
                     </div>
                   )}
                 </div>
