@@ -3,10 +3,10 @@ const getApiBaseUrl = () => {
     return process.env.NEXT_PUBLIC_API_URL;
   }
   if (typeof window !== 'undefined') {
-    // Dynamically point to the active host server on port 5001
-    return `${window.location.protocol}//${window.location.hostname}:5001/api`;
+    // Dynamically point to the active host server on port 5002
+    return `${window.location.protocol}//${window.location.hostname}:5002/api`;
   }
-  return process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api';
+  return process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5002/api';
 };
 
 export const API_BASE_URL = getApiBaseUrl();
@@ -303,8 +303,6 @@ export const announcementsAPI = {
     return apiCall(`/announcements/${id}`, { method: 'DELETE', token });
   },
 };
-<<<<<<< HEAD
-
 // Users API methods (full CRUD — mirrors usersRoute)
 export const usersAPI = {
   getAll: async (token?: string) => {
@@ -338,6 +336,3 @@ export const departmentsAPI = {
     return apiCall(`/departments/${id}`, { token });
   },
 };
-
-=======
->>>>>>> f2ab45f0234c3af9a37dbfe3dbe97f75ad65e322

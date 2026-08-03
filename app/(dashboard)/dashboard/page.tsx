@@ -16,8 +16,8 @@ interface StatCard {
 }
 
 const baseUrl = typeof window !== 'undefined'
-  ? `${window.location.protocol}//${window.location.hostname}:5001/api`
-  : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api');
+  ? `${window.location.protocol}//${window.location.hostname}:5002/api`
+  : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5002/api');
 
 export default function DashboardPage() {
   const { user, token } = useAuth();

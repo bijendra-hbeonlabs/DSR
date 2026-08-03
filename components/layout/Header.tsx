@@ -155,28 +155,17 @@ export default function Header() {
             className="flex items-center gap-2 p-2 hover:bg-slate-100 rounded-lg transition cursor-pointer dark:hover:bg-slate-800"
           >
             <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
-<<<<<<< HEAD
               <span className="text-white text-sm font-bold">{user?.username?.[0]?.toUpperCase()}</span>
             </div>
             <span className="text-sm font-bold text-slate-800 hidden sm:block dark:text-slate-200">{user?.username}</span>
-=======
-              <span className="text-white text-sm font-bold">{user.username[0].toUpperCase()}</span>
-            </div>
-            <span className="text-sm font-bold text-slate-800 hidden sm:block dark:text-slate-200">{user.username}</span>
->>>>>>> f2ab45f0234c3af9a37dbfe3dbe97f75ad65e322
           </button>
 
           {/* Dropdown Menu */}
           {showUserMenu && (
             <div className="absolute right-0 mt-2 w-48 bg-white border border-slate-200 rounded-lg shadow-lg z-50 dark:bg-slate-900 dark:border-slate-800">
               <div className="p-4 border-b border-slate-100 dark:border-slate-800">
-<<<<<<< HEAD
                 <p className="text-sm font-bold text-slate-900 dark:text-slate-200">{user?.username}</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">{user?.email}</p>
-=======
-                <p className="text-sm font-bold text-slate-900 dark:text-slate-200">{user.username}</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">{user.email}</p>
->>>>>>> f2ab45f0234c3af9a37dbfe3dbe97f75ad65e322
               </div>
               <nav className="py-2">
                 <Link

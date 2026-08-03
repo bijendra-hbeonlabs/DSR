@@ -13,12 +13,7 @@ const DEPARTMENTS = [
   { id: 4, name: 'HR' },
   { id: 5, name: 'Finance' }
 ];
-<<<<<<< HEAD
 const parseProjectDescription = (desc: string | null | undefined) => {
-
-=======
-const parseProjectDescription = (desc: string | null) => {
->>>>>>> f2ab45f0234c3af9a37dbfe3dbe97f75ad65e322
   if (!desc) return { description: '', code: 'N/A', client: 'N/A', budget: '0', priority: 'Medium', risk: 'Low' };
   
   // Match key-value headers in the string

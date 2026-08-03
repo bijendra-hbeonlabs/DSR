@@ -3,12 +3,7 @@
 import { useAuth } from '@/lib/auth-context';
 import { useEffect, useState } from 'react';
 import { tasksAPI, projectsAPI, employeesAPI } from '@/lib/api-client';
-<<<<<<< HEAD
 import { Task, TaskStatus, Priority, Project, Employee } from '@/lib/types';
-
-=======
-import { Task, TaskStatus, TaskPriority, Project, Employee } from '@/lib/types';
->>>>>>> f2ab45f0234c3af9a37dbfe3dbe97f75ad65e322
 import { Plus, Edit2, Trash2, Eye, Filter, Grid3x3, List, X, CheckSquare, Clock, AlertCircle, Play, Check } from 'lucide-react';
 
 type ViewMode = 'kanban' | 'table';
@@ -45,11 +40,7 @@ export default function TasksPage() {
   const [projectId, setProjectId] = useState<number | '' | 'custom'>('');
   const [customProjectName, setCustomProjectName] = useState('');
   const [assignedTo, setAssignedTo] = useState<number | ''>('');
-<<<<<<< HEAD
   const [priority, setPriority] = useState<Priority>('Medium');
-=======
-  const [priority, setPriority] = useState<TaskPriority>('Medium');
->>>>>>> f2ab45f0234c3af9a37dbfe3dbe97f75ad65e322
   const [dueDate, setDueDate] = useState('');
   const [startDate, setStartDate] = useState('');
   const [createStatus, setCreateStatus] = useState<TaskStatus>('Pending');
@@ -206,11 +197,7 @@ export default function TasksPage() {
     }
   };
 
-<<<<<<< HEAD
   const getPriorityColor = (priority: Priority) => {
-=======
-  const getPriorityColor = (priority: TaskPriority) => {
->>>>>>> f2ab45f0234c3af9a37dbfe3dbe97f75ad65e322
     switch (priority) {
       case 'Critical':
       case 'High':
@@ -549,11 +536,7 @@ export default function TasksPage() {
                   <label className="text-xs font-bold text-slate-700">Priority</label>
                   <select
                     value={priority}
-<<<<<<< HEAD
                     onChange={(e) => setPriority(e.target.value as Priority)}
-=======
-                    onChange={(e) => setPriority(e.target.value as TaskPriority)}
->>>>>>> f2ab45f0234c3af9a37dbfe3dbe97f75ad65e322
                     className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm text-black focus:outline-none focus:border-blue-500"
                   >
                     <option value="Low">Low</option>

@@ -66,7 +66,7 @@ DB_STORAGE=./database.sqlite
 # ==========================================
 # SERVER CONFIGURATION
 # ==========================================
-PORT=5001
+PORT=5002
 NODE_ENV=production
 
 # ==========================================
@@ -134,7 +134,7 @@ PM2 ensures the servers remain online, auto-restart upon crashes, and restart au
 ## Step 6: Verify Deployment
 
 * **Frontend Panel**: Open `http://<your-server-ip>:3004`
-* **API Endpoints**: Open `http://<your-server-ip>:5001/health`
+* **API Endpoints**: Open `http://<your-server-ip>:5002/health`
 
 ### Seeded Credentials
 Use these profiles to log in:

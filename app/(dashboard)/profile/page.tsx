@@ -6,8 +6,8 @@ import { employeesAPI } from '@/lib/api-client';
 import { User, Phone, Mail, Calendar, Building, Award, Shield, Key, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 const baseUrl = typeof window !== 'undefined'
-  ? `${window.location.protocol}//${window.location.hostname}:5001/api`
-  : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api');
+  ? `${window.location.protocol}//${window.location.hostname}:5002/api`
+  : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5002/api');
 
 export default function ProfilePage() {
   const { token, user, refreshUser } = useAuth();
@@ -31,7 +31,7 @@ export default function ProfilePage() {
   const [fullEmployee, setFullEmployee] = useState<any>(null);
   const [isSyncing, setIsSyncing] = useState(true);
 
-  const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://66.116.227.217:5001/api';
+  const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://66.116.227.217:5002/api';
 
   useEffect(() => {
     if (user?.employee) {
@@ -95,7 +95,7 @@ export default function ProfilePage() {
 
       // 2. Update User credentials email if it changed
       if (email !== user?.email) {
-        const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://66.116.227.217:5001/api';
+        const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://66.116.227.217:5002/api';
         await fetch(`${baseUrl}/users/${user?.id}`, {
           method: 'PUT',
           headers: {

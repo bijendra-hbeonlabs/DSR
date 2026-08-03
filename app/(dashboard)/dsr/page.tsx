@@ -6,8 +6,8 @@ import { dsrAPI, projectsAPI } from '@/lib/api-client';
 import { DSR, DSRStatus, Project } from '@/lib/types';
 import { Plus, Eye, CheckCircle, Clock, AlertCircle, X, FileText, Send, BadgeAlert, Calendar, Download, RefreshCw, BarChart } from 'lucide-react';
 const API_BASE = typeof window !== 'undefined'
-  ? `${window.location.protocol}//${window.location.hostname}:5001/api`
-  : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api');
+  ? `${window.location.protocol}//${window.location.hostname}:5002/api`
+  : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5002/api');
 
 interface ReportStats {
   totalEmployees: number;

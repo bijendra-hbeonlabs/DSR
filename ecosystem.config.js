@@ -9,7 +9,7 @@ module.exports = {
       watch: false,
       env_production: {
         NODE_ENV: 'production',
-        PORT: 5001
+        PORT: 5002
       }
     },
     {
