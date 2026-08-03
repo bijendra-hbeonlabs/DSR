@@ -303,6 +303,7 @@ export const announcementsAPI = {
     return apiCall(`/announcements/${id}`, { method: 'DELETE', token });
   },
 };
+<<<<<<< HEAD
 
 // Users API methods (full CRUD — mirrors usersRoute)
 export const usersAPI = {
@@ -338,3 +339,5 @@ export const departmentsAPI = {
   },
 };
 
+=======
+>>>>>>> f2ab45f0234c3af9a37dbfe3dbe97f75ad65e322

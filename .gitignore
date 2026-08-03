@@ -6,6 +6,7 @@ node_modules
 .next/
 .DS_Store
 .vercel
+<<<<<<< HEAD
 node_modules/
 .next/
 .env
@@ -13,3 +14,5 @@ node_modules/
 *.db
 *.log
 tsconfig.tsbuildinfo
+=======
+>>>>>>> f2ab45f0234c3af9a37dbfe3dbe97f75ad65e322
