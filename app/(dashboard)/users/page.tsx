@@ -445,11 +445,11 @@ export default function UsersPage() {
                 <h3 className="text-xs font-bold text-blue-600 uppercase tracking-widest pb-1 border-b border-slate-100">Login Credentials</h3>
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-600">Username *</label>
-                  <input required type="text" placeholder="john.doe" value={fUsername} onChange={e => setFUsername(e.target.value)} className="uf-input" />
+                  <input required type="text" placeholder="bijendra" value={fUsername} onChange={e => setFUsername(e.target.value)} className="uf-input" />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-600">Email Address *</label>
-                  <input required type="email" placeholder="john@hbeonlabs.com" value={fEmail} onChange={e => setFEmail(e.target.value)} className="uf-input" />
+                  <input required type="email" placeholder="bijendra@hbeonlabs.com" value={fEmail} onChange={e => setFEmail(e.target.value)} className="uf-input" />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-600">Password *</label>
@@ -463,11 +463,11 @@ export default function UsersPage() {
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <label className="text-xs font-bold text-slate-600">First Name</label>
-                    <input type="text" placeholder="John" value={fFirstName} onChange={e => setFFirstName(e.target.value)} className="uf-input" />
+                    <input type="text" placeholder="Bijendra" value={fFirstName} onChange={e => setFFirstName(e.target.value)} className="uf-input" />
                   </div>
                   <div className="space-y-1">
                     <label className="text-xs font-bold text-slate-600">Last Name</label>
-                    <input type="text" placeholder="Doe" value={fLastName} onChange={e => setFLastName(e.target.value)} className="uf-input" />
+                    <input type="text" placeholder="Kumar" value={fLastName} onChange={e => setFLastName(e.target.value)} className="uf-input" />
                   </div>
                 </div>
                 <div className="space-y-1">

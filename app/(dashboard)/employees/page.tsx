@@ -548,12 +548,12 @@ export default function EmployeesPage() {
                   <div className="space-y-1">
                     <label className="text-xs font-bold text-slate-600">Username *</label>
                     <input required type="text" value={fUsername} onChange={e => setFUsername(e.target.value)}
-                      placeholder="john.doe" className="input-field" />
+                      placeholder="bijendra" className="input-field" />
                   </div>
                   <div className="space-y-1">
                     <label className="text-xs font-bold text-slate-600">Email *</label>
                     <input required type="email" value={fEmail} onChange={e => setFEmail(e.target.value)}
-                      placeholder="john@hbeonlabs.com" className="input-field" />
+                      placeholder="bijendra@hbeonlabs.com" className="input-field" />
                   </div>
                   <div className="space-y-1">
                     <label className="text-xs font-bold text-slate-600">Password *</label>
@@ -572,12 +572,12 @@ export default function EmployeesPage() {
                   <div className="space-y-1">
                     <label className="text-xs font-bold text-slate-600">First Name *</label>
                     <input required type="text" value={fFirstName} onChange={e => setFFirstName(e.target.value)}
-                      placeholder="John" className="input-field" />
+                      placeholder="Bijendra" className="input-field" />
                   </div>
                   <div className="space-y-1">
                     <label className="text-xs font-bold text-slate-600">Last Name *</label>
                     <input required type="text" value={fLastName} onChange={e => setFLastName(e.target.value)}
-                      placeholder="Doe" className="input-field" />
+                      placeholder="Kumar" className="input-field" />
                   </div>
                   <div className="space-y-1">
                     <label className="text-xs font-bold text-slate-600">Phone</label>
