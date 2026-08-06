@@ -3,21 +3,9 @@
 import { useAuth } from '@/lib/auth-context';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { dashboardAPI } from '@/lib/api-client';
+import { dashboardAPI, API_BASE_URL as baseUrl } from '@/lib/api-client';
 import { DashboardStats } from '@/lib/types';
 import { Users, Briefcase, CheckSquare, AlertCircle, TrendingUp, Clock, Megaphone, Calendar } from 'lucide-react';
-
-interface StatCard {
-  label: string;
-  value: number | string;
-  icon: React.ReactNode;
-  color: string;
-  href?: string;
-}
-
-const baseUrl = typeof window !== 'undefined'
-  ? `${window.location.protocol}//${window.location.hostname}:5002/api`
-  : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5002/api');
 
 export default function DashboardPage() {
   const { user, token } = useAuth();

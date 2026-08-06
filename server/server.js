@@ -7,7 +7,24 @@ const app = reportAppStartupMiddlewares(express());
 const PORT = process.env.PORT || 5002;
 
 function reportAppStartupMiddlewares(expressApp) {
-  expressApp.use(cors());
+  const allowedOrigins = [
+    'http://66.116.227.217:3004',  // production frontend
+    'http://66.116.227.217',       // direct IP access (no port)
+    'http://localhost:3004',       // local dev frontend
+    'http://localhost:3000',       // local dev alt
+    'http://127.0.0.1:3004',      // local dev alt
+  ];
+  expressApp.use(cors({
+    origin: (origin, callback) => {
+      // Allow requests with no origin (server-to-server, curl, Postman)
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.includes(origin)) return callback(null, true);
+      callback(new Error(`CORS blocked: ${origin}`));
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  }));
   expressApp.use(bodyParser.json());
   expressApp.use(bodyParser.urlencoded({ extended: true }));
   return expressApp;

@@ -3,6 +3,7 @@
 import { useAuth } from '@/lib/auth-context';
 import { useEffect, useState } from 'react';
 import { Megaphone, Trash2, Plus, Zap, AlertCircle, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { API_BASE_URL as baseUrl } from '@/lib/api-client';
 
 interface AnnouncementItem {
   id: number;
@@ -22,9 +23,6 @@ const DEPARTMENTS = [
   { id: 4, name: 'HR' },
   { id: 5, name: 'Finance' }
 ];
-const baseUrl = typeof window !== 'undefined'
-  ? `${window.location.protocol}//${window.location.hostname}:5002/api`
-  : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5002/api');
 
 export default function SystemSettingsPage() {
   const { token, user } = useAuth();

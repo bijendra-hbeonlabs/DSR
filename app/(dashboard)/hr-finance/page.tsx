@@ -2,17 +2,13 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '@/lib/auth-context';
-import { employeesAPI, attendanceAPI, leavesAPI } from '@/lib/api-client';
+import { employeesAPI, attendanceAPI, leavesAPI, API_BASE_URL as baseUrl } from '@/lib/api-client';
 import { Employee, Attendance } from '@/lib/types';
 import {
   FileText, DollarSign, Award, Users, Plus, Star,
   CheckCircle, Printer, Scale, Sliders, Mail,
   RefreshCw, Building2, CalendarDays, BadgeCheck,
 } from 'lucide-react';
-
-const baseUrl = typeof window !== 'undefined'
-  ? `${window.location.protocol}//${window.location.hostname}:5002/api`
-  : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5002/api');
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 interface Candidate {

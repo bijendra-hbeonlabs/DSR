@@ -2,12 +2,9 @@
 
 import { useAuth } from '@/lib/auth-context';
 import { useEffect, useState } from 'react';
-import { dsrAPI, projectsAPI, employeesAPI } from '@/lib/api-client';
+import { dsrAPI, projectsAPI, employeesAPI, API_BASE_URL as API_BASE } from '@/lib/api-client';
 import { DSR, DSRStatus, Project, Employee } from '@/lib/types';
 import { Plus, Eye, CheckCircle, Clock, AlertCircle, X, FileText, Send, BadgeAlert, Calendar, Download, RefreshCw, BarChart, ThumbsUp, ThumbsDown, User } from 'lucide-react';
-const API_BASE = typeof window !== 'undefined'
-  ? `${window.location.protocol}//${window.location.hostname}:5002/api`
-  : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5002/api');
 
 interface ReportStats {
   totalEmployees: number;
